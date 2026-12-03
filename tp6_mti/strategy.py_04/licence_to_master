@@ -1,0 +1,34 @@
+
+class Context:
+    def __init__(self, strategy):
+        self.strategy = strategy
+
+    def execute_strategy(self):
+        self.strategy.algorithm_interface()
+
+
+class Strategy:
+    def algorithm_interface(self):
+        pass
+
+
+class BachelorStrategy(Strategy):
+    def algorithm_interface(self):
+        print("Bachelor degree requirements")
+
+
+class MasterStrategy(Strategy):
+    def algorithm_interface(self):
+        print("Master degree requirements")
+
+
+def main():
+    context = Context(BachelorStrategy())
+    context.execute_strategy()
+
+    context = Context(MasterStrategy())
+    context.execute_strategy()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,49 @@
+
+class Department:
+    def operation(self):
+        print("Department website")
+
+
+class E_Learning:
+    def operation(self):
+        print("E-Learning platform")
+
+
+class University:
+    def operation(self):
+        print("University platform")
+
+
+class Faculty:
+    def operation(self):
+        print("Faculty Facebook page")
+
+
+class StudentGroup:
+    def operation(self):
+        print("Student groups")
+
+
+class Facade:
+    def __init__(self):
+        self.department = Department()
+        self.elearning = E_Learning()
+        self.university = University()
+        self.faculty = Faculty()
+        self.group = StudentGroup()
+
+    def show_all(self):
+        self.department.operation()
+        self.elearning.operation()
+        self.university.operation()
+        self.faculty.operation()
+        self.group.operation()
+
+
+def main():
+    facade = Facade()
+    facade.show_all()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,34 @@
+
+class RealSubject:
+    def request(self):
+        print("Welcome to the stadium!")
+
+
+class Proxy:
+    def __init__(self, health_pass):
+        self.real_subject = RealSubject()
+        self.health_pass = health_pass
+
+    def check_access(self):
+        print("Checking health pass...")
+        return self.health_pass
+
+    def request(self):
+        if self.check_access():
+            self.real_subject.request()
+        else:
+            print("Access denied!")
+
+
+def main():
+    print("Case 1:")
+    proxy1 = Proxy(True)
+    proxy1.request()
+
+    print("\nCase 2:")
+    proxy2 = Proxy(False)
+    proxy2.request()
+
+
+if __name__ == "__main__":
+    main()

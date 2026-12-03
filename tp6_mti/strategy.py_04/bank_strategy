@@ -1,0 +1,36 @@
+
+class BankStrategy:
+    def pay(self):
+        pass
+
+
+class OnlinePayment(BankStrategy):
+    def pay(self):
+        print("Payment using Internet")
+
+
+class OfflinePayment(BankStrategy):
+    def pay(self):
+        print("Payment without Internet")
+
+
+class BankContext:
+    def __init__(self, strategy):
+        self.strategy = strategy
+
+    def execute_payment(self):
+        self.strategy.pay()
+
+
+def main():
+    print("Online payment:")
+    bank = BankContext(OnlinePayment())
+    bank.execute_payment()
+
+    print("\nOffline payment:")
+    bank = BankContext(OfflinePayment())
+    bank.execute_payment()
+
+
+if __name__ == "__main__":
+    main()

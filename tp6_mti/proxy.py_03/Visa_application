@@ -1,0 +1,32 @@
+
+class RealVisaService:
+    def request_visa(self):
+        print("Visa application is being processed.")
+
+
+class VisaProxy:
+    def __init__(self, documents):
+        self.documents = documents
+        self.service = RealVisaService()
+
+    def request_visa(self):
+        print("Checking visa documents...")
+
+        if self.documents:
+            self.service.request_visa()
+        else:
+            print("Visa application rejected: Missing documents!")
+
+
+def main():
+    proxy = VisaProxy(True)
+    proxy.request_visa()
+
+    print()
+
+    proxy = VisaProxy(False)
+    proxy.request_visa()
+
+
+if __name__ == "__main__":
+    main()

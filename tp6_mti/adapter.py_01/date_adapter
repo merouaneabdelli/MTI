@@ -1,0 +1,16 @@
+
+class DateAdapter:
+    def __init__(self, date):
+        self.date = date
+
+    def convert(self):
+        year, month, day = self.date.split("/")
+        return month + "/" + day + "/" + year
+
+
+date = "2026/12/03"
+
+adapter = DateAdapter(date)
+
+print("Original date:", date)
+print("Converted date:", adapter.convert())

@@ -1,0 +1,61 @@
+
+class Subject:
+    def __init__(self):
+        self._observers = []
+        self._subject_state = None
+
+    def attach(self, observer):
+        self._observers.append(observer)
+
+    def detach(self, observer):
+        self._observers.remove(observer)
+
+    def notify(self):
+        for observer in self._observers:
+            observer.update(self._subject_state)
+
+    def set_subject_state(self, arg):
+        self._subject_state = arg
+        self.notify()
+
+
+class Observer:
+    def __init__(self):
+        self._subject = None
+        self._observer_state = None
+
+    def update(self, arg):
+        self._observer_state = arg
+
+    def show(self):
+        print(self._observer_state)
+
+
+class ConcreteObserver(Observer):
+    def update(self, arg):
+        self._observer_state = arg
+        print("New notification:", arg)
+
+
+def main():
+    subject = Subject()
+
+    student1 = ConcreteObserver()
+    student2 = ConcreteObserver()
+
+    subject.attach(student1)
+    subject.attach(student2)
+
+    print("Publishing new announcement...")
+
+    subject.set_subject_state("New department announcement!")
+
+    subject.detach(student1)
+
+    print("\nPublishing another announcement...")
+
+    subject.set_subject_state("New exam schedule!")
+
+
+if __name__ == "__main__":
+    main()

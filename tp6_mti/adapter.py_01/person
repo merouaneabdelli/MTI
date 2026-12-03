@@ -1,0 +1,40 @@
+
+class Person:
+    def __init__(self, name, person):
+        self.name = name
+        self.person = person
+
+    def get_person(self):
+        return self.person
+
+
+class Personne:
+    def __init__(self, nom, prenom):
+        self.nom = nom
+        self.prenom = prenom
+
+
+class Adapter:
+    def __init__(self, person):
+        self.person = person
+
+    def get_person(self):
+        return Person(
+            self.person.nom,
+            self.person.prenom
+        )
+
+
+def main():
+    person = Personne("Ali", "Mohamed")
+
+    adapter = Adapter(person)
+
+    adapted_person = adapter.get_person()
+
+    print(adapted_person.name)
+    print(adapted_person.person)
+
+
+if __name__ == "__main__":
+    main()
