@@ -1,0 +1,11 @@
+{
+  "name": "Level 3",
+  "world": "theme_default",
+  "spawn_interval": 30,
+  "target_score": 200,
+  "monster_types": ["Zombie", "Robot", "Dragon"],
+  "objects": [
+    {"class": "Dragon", "x": 60, "y": 0, "speed": 3.2},
+    {"class": "Dragon", "x": 690, "y": 0, "speed": 3.2}
+  ]
+}

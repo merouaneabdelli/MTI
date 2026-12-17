@@ -1,0 +1,17 @@
+[
+  {"action": "say", "text": "Welcome! This demo shows how to play.", "frames": 120},
+  {"action": "say", "text": "Arrow keys move the player", "frames": 30},
+  {"action": "move", "direction": "left", "frames": 30},
+  {"action": "move", "direction": "right", "frames": 30},
+  {"action": "say", "text": "SPACE shoots the monsters", "frames": 10},
+  {"action": "spawn", "class": "Zombie", "x": 378, "y": 0, "frames": 40},
+  {"action": "shoot", "frames": 70},
+  {"action": "say", "text": "M changes the shooting mode", "frames": 40},
+  {"action": "change_mode", "frames": 30},
+  {"action": "shoot", "frames": 60},
+  {"action": "change_mode", "frames": 30},
+  {"action": "shoot", "frames": 60},
+  {"action": "say", "text": "2 adds Player 2 (WASD to move, F to shoot)", "frames": 40},
+  {"action": "second_player", "frames": 60},
+  {"action": "say", "text": "P pauses, T changes the theme. Good luck!", "frames": 150}
+]
