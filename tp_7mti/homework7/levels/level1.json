@@ -1,0 +1,11 @@
+{
+  "name": "Level 1",
+  "world": "theme_default",
+  "spawn_interval": 50,
+  "target_score": 100,
+  "monster_types": ["Zombie"],
+  "objects": [
+    {"class": "Zombie", "x": 100, "y": 0},
+    {"class": "Zombie", "x": 650, "y": 0}
+  ]
+}

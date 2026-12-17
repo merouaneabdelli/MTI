@@ -1,0 +1,12 @@
+{
+  "name": "Level 2",
+  "world": "theme_retro",
+  "spawn_interval": 40,
+  "target_score": 150,
+  "monster_types": ["Zombie", "Robot"],
+  "objects": [
+    {"class": "Robot", "x": 80, "y": 0},
+    {"class": "Robot", "x": 380, "y": 0},
+    {"class": "Zombie", "x": 680, "y": 0}
+  ]
+}
